@@ -1,0 +1,372 @@
+:root {
+  --paper: #f6f1e7;
+  --paper-deep: #efe7d7;
+  --ink: #2b2620;
+  --ink-soft: #6b5f4f;
+  --indigo: #2c4a63;
+  --indigo-deep: #1f3649;
+  --persimmon: #c0552b;
+  --line: #d8cdb8;
+  --white: #fffdf8;
+  --shadow: 0 2px 12px rgba(43, 38, 32, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+  background: var(--paper);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 119px,
+    rgba(43, 38, 32, 0.025) 119px, rgba(43, 38, 32, 0.025) 120px
+  );
+  color: var(--ink);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .brand-mark {
+  font-family: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+}
+
+/* ---- header ---- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 2rem;
+  border-bottom: 3px double var(--line);
+  background: var(--white);
+}
+
+.brand { display: flex; align-items: center; gap: 1rem; }
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  background: var(--indigo);
+  color: var(--paper);
+  font-size: 1.7rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+.brand-text h1 { font-size: 1.5rem; letter-spacing: 0.12em; }
+.brand-sub { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--ink-soft); }
+.powered { font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 0.05em; }
+
+/* ---- layout ---- */
+main { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+.intro { text-align: center; margin-bottom: 2.2rem; font-size: 1.02rem; }
+.intro strong { color: var(--indigo); }
+
+/* ---- upload grid ---- */
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 760px) {
+  .upload-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.upload-tile {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--white);
+  border: 1.5px dashed var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: border-color 0.2s, transform 0.15s;
+  box-shadow: var(--shadow);
+}
+
+.upload-tile:hover { border-color: var(--indigo); transform: translateY(-2px); }
+.upload-tile.dragover { border-color: var(--persimmon); background: var(--paper-deep); }
+.upload-tile.filled { border-style: solid; border-color: var(--indigo); }
+
+.tile-label {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--indigo);
+}
+
+.tile-hint { font-size: 0.72rem; color: var(--ink-soft); }
+
+.tile-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  background: rgba(31, 54, 73, 0.88);
+  color: var(--paper);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  padding: 0.15rem 0.6rem;
+  border-radius: 3px;
+  z-index: 2;
+}
+
+.tile-clear {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 2;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(43, 38, 32, 0.7);
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: none;
+}
+
+.upload-tile.filled .tile-clear { display: block; }
+.upload-tile input[type="file"] { display: none; }
+
+/* ---- action ---- */
+.action-row { text-align: center; margin-bottom: 2rem; }
+
+.analyze-btn {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  padding: 0.85rem 3.2rem;
+  color: var(--paper);
+  background: var(--indigo);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  box-shadow: var(--shadow);
+}
+
+.analyze-btn:hover:not(:disabled) { background: var(--indigo-deep); transform: translateY(-1px); }
+.analyze-btn:disabled { background: var(--line); color: var(--ink-soft); cursor: not-allowed; }
+
+.hint { margin-top: 0.7rem; font-size: 0.82rem; color: var(--ink-soft); }
+
+/* ---- loading ---- */
+.loading { text-align: center; padding: 3rem 0; }
+
+.kanna {
+  width: 64px;
+  height: 10px;
+  margin: 0 auto 1.4rem;
+  background: var(--persimmon);
+  border-radius: 2px;
+  position: relative;
+  animation: plane 1.6s ease-in-out infinite;
+}
+
+.kanna::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  background: var(--indigo);
+  transform: rotate(45deg);
+}
+
+@keyframes plane {
+  0%   { transform: translateX(-90px); }
+  50%  { transform: translateX(90px); }
+  100% { transform: translateX(-90px); }
+}
+
+#loadingMsg { font-family: "Shippori Mincho", serif; font-size: 1.05rem; letter-spacing: 0.1em; }
+.loading-sub { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.4rem; }
+
+/* ---- error ---- */
+.error {
+  background: #fbeae3;
+  border-left: 4px solid var(--persimmon);
+  padding: 1rem 1.4rem;
+  border-radius: 4px;
+  margin-bottom: 2rem;
+}
+
+/* ---- results ---- */
+.results { animation: fadein 0.5s ease; }
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.8rem;
+  margin-bottom: 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.result-header h2 { font-size: 1.6rem; letter-spacing: 0.15em; color: var(--indigo-deep); }
+.result-header > p { color: var(--ink-soft); margin-top: 0.4rem; }
+
+.dims {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1rem;
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.15rem;
+}
+
+.dims span b { color: var(--persimmon); font-size: 1.3rem; }
+.dims-basis { font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.5rem; }
+
+.result-block {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.5rem 1.7rem;
+  margin-bottom: 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.result-block h3 {
+  font-size: 1.08rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.block-icon {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  font-size: 0.95rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--indigo);
+}
+
+.result-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+@media (max-width: 700px) {
+  .result-columns { grid-template-columns: 1fr; }
+}
+
+/* materials table */
+.materials-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.materials-table th, .materials-table td {
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.materials-table th {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--indigo);
+  white-space: nowrap;
+}
+.materials-table td:first-child { font-weight: 700; white-space: nowrap; }
+
+.conf {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.conf-高 { background: #e3efe3; color: #2d5a2d; }
+.conf-中 { background: #f4ecd9; color: #8a6d1d; }
+.conf-低 { background: #f6e3da; color: #9c4a22; }
+
+.plain-list { list-style: none; }
+.plain-list li {
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.9rem;
+}
+.plain-list li:last-child { border-bottom: none; }
+.plain-list b { color: var(--indigo-deep); }
+.plain-list .sub { display: block; font-size: 0.8rem; color: var(--ink-soft); }
+
+/* drawing */
+.drawing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.download-btn {
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-size: 0.82rem;
+  padding: 0.45rem 1.1rem;
+  background: var(--white);
+  color: var(--indigo);
+  border: 1.5px solid var(--indigo);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.download-btn:hover { background: var(--indigo); color: var(--paper); }
+
+.drawing-frame {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  overflow: auto;
+}
+
+.drawing-frame svg { display: block; width: 100%; height: auto; }
+
+.notes-block p { font-size: 0.95rem; white-space: pre-wrap; }
+
+.meta { text-align: center; font-size: 0.75rem; color: var(--ink-soft); margin-top: 0.6rem; }
+.disclaimer { text-align: center; font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.4rem; }
+
+.site-footer {
+  text-align: center;
+  padding: 1.6rem;
+  border-top: 3px double var(--line);
+  background: var(--white);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.1em;
+}
+
+.hidden { display: none !important; }

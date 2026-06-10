@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木取りレンズ — 写真から材料と図面を起こす</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">木</span>
+    <div class="brand-text">
+      <h1>木取りレンズ</h1>
+      <p class="brand-sub">KIDORI LENS — 写真から材料と図面を起こす</p>
+    </div>
+  </div>
+  <p class="powered">Powered by Claude Fable 5</p>
+</header>
+
+<main>
+  <section class="intro">
+    <p>家具を<strong>正面・背面・側面・上面</strong>の4方向から撮影してください。<br>
+    使用材料の推定と、寸法入りの三面図をお作りします。</p>
+  </section>
+
+  <section class="upload-grid" id="uploadGrid">
+    <!-- JSで生成 -->
+  </section>
+
+  <section class="action-row">
+    <button id="analyzeBtn" class="analyze-btn" disabled>解析を始める</button>
+    <p class="hint" id="hintText">4枚すべての写真を揃えると解析できます</p>
+  </section>
+
+  <section class="loading hidden" id="loading">
+    <div class="kanna"></div>
+    <p id="loadingMsg">写真を読み込んでいます…</p>
+    <p class="loading-sub">解析には1〜2分ほどかかります</p>
+  </section>
+
+  <section class="error hidden" id="errorBox">
+    <p id="errorMsg"></p>
+  </section>
+
+  <section class="results hidden" id="results">
+    <div class="result-header">
+      <h2 id="furnitureType"></h2>
+      <p id="styleNotes"></p>
+      <div class="dims" id="dims"></div>
+      <p class="dims-basis" id="dimsBasis"></p>
+    </div>
+
+    <div class="result-block">
+      <h3><span class="block-icon">材</span>使用材料の推定</h3>
+      <table class="materials-table">
+        <thead>
+          <tr><th>部位</th><th>推定材料</th><th>確度</th><th>根拠</th><th>仕上げ</th></tr>
+        </thead>
+        <tbody id="materialsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="result-columns">
+      <div class="result-block">
+        <h3><span class="block-icon">金</span>金物</h3>
+        <ul class="plain-list" id="hardwareList"></ul>
+      </div>
+      <div class="result-block">
+        <h3><span class="block-icon">組</span>仕口・継手</h3>
+        <ul class="plain-list" id="joineryList"></ul>
+      </div>
+    </div>
+
+    <div class="result-block">
+      <div class="drawing-header">
+        <h3><span class="block-icon">図</span>三面図（推定寸法・単位 mm）</h3>
+        <button id="downloadSvg" class="download-btn">SVG をダウンロード</button>
+      </div>
+      <div class="drawing-frame" id="drawingFrame"></div>
+    </div>
+
+    <div class="result-block notes-block">
+      <h3><span class="block-icon">覚</span>職人の覚え書き</h3>
+      <p id="craftsmanNotes"></p>
+    </div>
+
+    <p class="meta" id="metaInfo"></p>
+    <p class="disclaimer">※ 材料・寸法は写真からの推定です。実測・実物確認のうえご活用ください。</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>木取りレンズ — Claude Fable 5 による家具解析</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
